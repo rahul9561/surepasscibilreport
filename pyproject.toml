@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "surecibil-pdf-generator"
+description = "Generate CIBIL Advanced Report PDFs from their JSON response"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["weasyprint>=69.0,<70", "Jinja2>=3.1,<4"]
+# PyPI rejects packages carrying this classifier, so it cannot be published by accident.
+classifiers = ["Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "PyMuPDF>=1.24"]
+
+[project.scripts]
+cibil-pdf = "cibil_pdf_generator.cli:main"
+
+[tool.hatch.version]
+path = "cibil_pdf_generator/__init__.py"
+
+# Allow-lists: customer data in input/, output/ and sample/ must never be packaged.
+[tool.hatch.build.targets.sdist]
+only-include = ["cibil_pdf_generator", "static", "README.md", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cibil_pdf_generator"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"static" = "cibil_pdf_generator/static"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

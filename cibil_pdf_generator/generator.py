@@ -74,10 +74,12 @@ def render_pdf(payload, static_dir=None) -> bytes:
     return HTML(string=html).write_pdf()
 
 
-def generate_pdf(input_path, output_path, static_dir=None) -> Path:
-    """Render a JSON file to a PDF file. The output is replaced atomically, so
-    a failed run never leaves a truncated report behind."""
-    pdf = render_pdf(load_json(input_path), static_dir)
+def generate_pdf(source, output_path, static_dir=None) -> Path:
+    """Render a report to a PDF file. `source` is a JSON file path or the parsed
+    JSON itself. The output is replaced atomically, so a failed run never
+    leaves a truncated report behind."""
+    payload = load_json(source) if isinstance(source, (str, os.PathLike)) else source
+    pdf = render_pdf(payload, static_dir)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     handle, temp = tempfile.mkstemp(dir=output_path.parent, suffix=".tmp")

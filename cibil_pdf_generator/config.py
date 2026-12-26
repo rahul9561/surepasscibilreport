@@ -16,7 +16,12 @@ SCORE_MAX = 900
 
 
 def default_static_dir() -> Path:
-    return Path(os.environ.get(STATIC_ENV_VAR) or PACKAGE_DIR.parent / "static")
+    """The override, else the copy bundled in an installed package, else the
+    project's own static/ folder when running from a source checkout."""
+    if os.environ.get(STATIC_ENV_VAR):
+        return Path(os.environ[STATIC_ENV_VAR])
+    bundled = PACKAGE_DIR / "static"
+    return bundled if bundled.is_dir() else PACKAGE_DIR.parent / "static"
 
 
 @dataclass(frozen=True)

@@ -16,14 +16,41 @@ python -m cibil_pdf_generator a.json b.json -o output/
 The exit code is 0 on success and 1 if any file failed. `--static-dir` (or the
 `CIBIL_PDF_STATIC_DIR` environment variable) points at another `static/` folder; `-v` shows progress.
 
-From Python:
+## Use it in another project
+
+Build the package once, then install the wheel in the other project's environment:
+
+```bash
+python -m pip wheel . --no-deps -w dist
+pip install dist/surecibil_pdf_generator-1.0.0-py3-none-any.whl
+```
+
+While still changing the engine, `pip install -e D:/path/to/this/folder` picks up edits immediately.
+Fonts, logo and CSS are inside the wheel; Pango (see below) must be installed on the machine.
 
 ```python
-from cibil_pdf_generator import generate_pdf, render_pdf
+from cibil_pdf_generator import ReportDataError, generate_pdf, render_pdf
 
-generate_pdf("input/response.json", "output/report.pdf")
-pdf_bytes = render_pdf(payload_dict)
+generate_pdf("response.json", "report.pdf")   # from a file
+generate_pdf(api_response, "report.pdf")      # from a dict
+pdf_bytes = render_pdf(api_response)          # in memory, e.g. for a web response
 ```
+
+A web endpoint, here in FastAPI (a plain `def`, since rendering takes seconds of CPU):
+
+```python
+@app.post("/cibil-report")
+def cibil_report(payload: dict):
+    try:
+        pdf = render_pdf(payload)
+    except ReportDataError as exc:
+        raise HTTPException(422, str(exc))
+    return Response(pdf, media_type="application/pdf")
+```
+
+`ReportDataError` means the JSON is not a usable report. The install also adds a `cibil-pdf` command
+taking the same arguments as `python -m cibil_pdf_generator`. For a new release, raise `__version__`
+in `cibil_pdf_generator/__init__.py` and rebuild.
 
 ## Why WeasyPrint
 
