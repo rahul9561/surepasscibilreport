@@ -1,0 +1,36 @@
+{% from "macros.html" import card %}
+{% set s = report.score %}
+<div class="score-panel">
+<div class="score-gauge">
+<svg xmlns="http://www.w3.org/2000/svg" width="173.2pt" height="120pt" viewBox="0 0 173.2 120">
+{% for band in s.gauge.bands %}
+<path d="{{ band.path }}" fill="{{ band.colour }}" stroke="#ffffff" stroke-width="0.8"/>
+{% endfor %}
+{% if s.gauge.needle %}
+<path d="{{ s.gauge.needle }}" fill="none" stroke="#26282a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="{{ s.gauge.cx }}" cy="{{ s.gauge.cy }}" r="4.2" fill="#26282a"/>
+{% endif %}
+</svg>
+<div class="score-range-min">{{ s.min }}</div>
+<div class="score-range-max">{{ s.max }}</div>
+<div class="score-value">{{ s.score }}</div>
+</div>
+<div class="score-text">
+<p class="score-hello">Hello, {{ s.name }}</p>
+<p class="score-asof">Your CIBIL Score is {{ s.score }} as of Date : {{ report.header.date }}</p>
+<p class="score-explainer">CIBIL Score is a 3 digit numeric summary of your credit history &amp; ranges from {{ s.min }} to {{ s.max }}.</p>
+</div>
+</div>
+<div class="score-body">
+<p>This section reflects your CIBIL Score, which is widely used by loan providers to evaluate loan applications. Your score ranges between 300 and 900, and is calculated based on the information available in the “Accounts” and “Enquiry” section of your CIBIL Report. The closer your score is to 900, the more confidence the lender will have in your ability to repay the loan. Higher your score, the better chances of your application getting approved.</p>
+<p>Please note in some cases you might be displayed a CIBIL Score of “NH” which indicates one of the following 3 things:</p>
+<ol>
+<li>You have a credit card or loan account, but no credit activity in the last three years.</li>
+<li>Lenders may have made enquiries, but you do not have any credit activity.</li>
+<li>You only have add-on credit cards, and no credit exposure.</li>
+</ol>
+</div>
+{% if s.details %}
+<h2 class="section-heading">Score Details</h2>
+{{ card(s.details, "card--score") }}
+{% endif %}

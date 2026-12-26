@@ -1,0 +1,22 @@
+<div class="payment-block payment-status">
+<h3 class="subheading-muted">Payment Status</h3>
+{{ card(account.payment.dates) }}
+</div>
+<p class="payment-history-label keep-with-next">Payment History</p>
+{% if account.payment.years %}
+<table class="payment-grid">
+<thead><tr><th>Year</th>{% for month in months %}<th>{{ month }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for year, statuses in account.payment.years %}
+<tr><td>{{ year }}</td>{% for status in statuses %}<td>{{ status }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+<table class="legend-box">
+{% for left, right in legend %}
+<tr><td>{{ left }}</td><td>{{ right }}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p class="empty-state">No payment history is reported for this account.</p>
+{% endif %}

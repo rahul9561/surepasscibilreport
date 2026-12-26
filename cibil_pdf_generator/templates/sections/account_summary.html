@@ -1,0 +1,7 @@
+{% from "macros.html" import card %}
+{% if report.account_summary %}
+<div class="avoid-break">
+<h2 class="section-heading">Account Summary</h2>
+<div class="tint">{{ card(report.account_summary) }}</div>
+</div>
+{% endif %}

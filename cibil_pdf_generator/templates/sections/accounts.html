@@ -1,0 +1,23 @@
+{% from "macros.html" import card %}
+<h2 class="section-heading">All Accounts</h2>
+{% for group in report.account_groups %}
+<div class="subsection-heading"><span class="dot dot--{{ group.kind }}"></span>{{ group.title }}</div>
+{% for account in group.accounts %}
+<div class="account-head">
+<div class="summary-row">
+{% for name, value in account.summary %}
+<div class="summary-cell"><span class="detail-label">{{ name }}</span><span class="detail-value">{{ value }}</span></div>
+{% endfor %}
+</div>
+<h3 class="subheading-muted">Account Details</h3>
+<table class="field-table">
+{% for name, value in account.fields %}
+<tr><td class="field-label">{{ name }}</td><td class="field-value">{{ value }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% include "sections/payment_history.html" %}
+{% endfor %}
+{% else %}
+<p class="empty-state">No accounts are reported for this consumer.</p>
+{% endfor %}

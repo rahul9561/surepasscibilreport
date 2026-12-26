@@ -1,0 +1,27 @@
+{% from "macros.html" import card %}
+{% set p = report.personal %}
+<h2 class="section-heading">Personal Details</h2>
+<div class="tint">{{ card(p.names) }}</div>
+{% if p.ids %}
+<h2 class="section-heading">Identification Details</h2>
+{{ card(p.ids) }}
+{% endif %}
+{% if p.addresses %}
+<h2 class="section-heading">Address Details</h2>
+{{ card(p.addresses, "card--inset9 card--address") }}
+{% endif %}
+{% if p.telephones %}
+<h2 class="section-heading">Contact Details</h2>
+{{ card(p.telephones) }}
+{% endif %}
+{% if p.enriched_note %}
+<p class="note">{{ p.enriched_note }}</p>
+{% endif %}
+{% if p.emails %}
+<h2 class="section-heading">Email Details</h2>
+<div class="tint">{{ card(p.emails) }}</div>
+{% endif %}
+{% if p.employment %}
+<h2 class="section-heading">Employment Details</h2>
+<div class="tint">{{ card(p.employment) }}</div>
+{% endif %}

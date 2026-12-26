@@ -1,0 +1,13 @@
+{% macro cells(row) %}
+{% for cell in row %}
+<div class="card-cell">{% if cell %}<span class="detail-label">{{ cell[0] }}</span><span class="detail-value">{{ cell[1] }}</span>{% endif %}</div>
+{% endfor %}
+{% endmacro %}
+
+{% macro card(rows, modifier="") %}
+<div class="card {{ modifier }}">
+{% for row in rows %}
+<div class="card-row">{{ cells(row) }}</div>
+{% endfor %}
+</div>
+{% endmacro %}

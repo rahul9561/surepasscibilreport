@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<link rel="stylesheet" href="{{ css_uri }}">
+<style>{{ page_css|safe }}</style>
+</head>
+<body>
+{% for report in reports %}
+<div class="bureau-report">
+{% include "sections/header.html" %}
+{% include "sections/credit_score.html" %}
+{% include "sections/personal_info.html" %}
+{% include "sections/account_summary.html" %}
+{% include "sections/accounts.html" %}
+{% include "sections/enquiries.html" %}
+{% include "sections/footer.html" %}
+</div>
+{% endfor %}
+</body>
+</html>
